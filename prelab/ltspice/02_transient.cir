@@ -1,0 +1,9 @@
+* Lab 2 figure 8 -- 02_transient
+.include circuit.inc
+.param Ain=1m ACin=1
+.tran 0 120m 100m 1u
+.meas TRAN Vin_pp PP V(src) FROM 100m TO 120m
+.meas TRAN Vout_pp PP V(out) FROM 100m TO 120m
+.meas TRAN Gain_time PARAM Vout_pp/Vin_pp
+.four 1k 10 20 V(out)
+.end

@@ -1,0 +1,7 @@
+* 2N3904 physical parameters from the official LTspice 26 standard.bjt
+* https://ltspice.analog.com/software/LTspice64.msi
+* Non-electrical display fields Vceo, Icrating, mfg omitted.
+.model Q2N3904LAB NPN(IS=1E-14 VAF=100
++ BF=300 IKF=0.4 XTB=1.5 BR=4
++ CJC=4E-12 CJE=8E-12 RB=20 RC=0.1 RE=0.1
++ TR=250E-9 TF=350E-12 ITF=1 VTF=2 XTF=3)

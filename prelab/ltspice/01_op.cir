@@ -1,0 +1,5 @@
+* Lab 2 figure 8 -- 01_op
+.include circuit.inc
+.param Ain=0 ACin=0
+.op
+.end

@@ -1,0 +1,43 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * figure 8, lab 2 -- common circuit
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vcc                                         10
+src                                          0
+rs                                           0
+bb                                    0.766156
+b1                                    0.766156
+x1                                     2.04889
+e1                                    0.125782
+c2                                     4.32006
+b2                                     2.68909
+b3                                     2.07382
+e3                                     1.42649
+out                                    5.57901
+e4                                    0.773795
+vsense#branch                      1.87811e-06
+v1#branch                                    0
+vcc#branch                         -0.00281661
+
+
+No. of Data Rows : 20001
+ngspice-39 done
+fopen("/proc/meminfo"): No such file or directory
+Note: can't find the initialization file spinit.
+fopen("/proc/meminfo"): No such file or directory
+fopen("/proc/meminfo"): No such file or directory
+ Reference value :  1.00000e-01
+fopen("/proc/meminfo"): No such file or directory
+fopen("/proc/meminfo"): No such file or directory
+fopen("/proc/meminfo"): No such file or directory
+fopen("/proc/meminfo"): No such file or directory

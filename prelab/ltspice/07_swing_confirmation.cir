@@ -1,0 +1,11 @@
+* Lab 2 figure 8 -- 07_swing_confirmation
+.include circuit.inc
+.param Ain=26m ACin=0
+.tran 0 20.02 20 2u
+.four 1k 10 20 V(out)
+.meas TRAN Vout_max MAX V(out) FROM 20 TO 20.02
+.meas TRAN Vout_min MIN V(out) FROM 20 TO 20.02
+.meas TRAN Vout_pp PP V(out) FROM 20 TO 20.02
+.meas TRAN VCE4_min MIN V(out,e4) FROM 20 TO 20.02
+.meas TRAN VCB4_min MIN V(out,e3) FROM 20 TO 20.02
+.end

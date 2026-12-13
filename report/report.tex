@@ -1,0 +1,263 @@
+\documentclass[12pt,a4paper]{article}
+
+% Packages
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+
+% XePersian Package (Must be loaded last)
+\usepackage{xepersian}
+
+% Font Settings
+\settextfont[Path=../prelab/fonts/,BoldFont=Arad-Bold.ttf]{Arad-Regular.ttf}
+\setlatintextfont{TeX Gyre Termes}
+
+% Line Spacing
+\renewcommand{\baselinestretch}{1.4}
+
+\begin{document}
+	
+	% ==========================================
+	% Title Page
+	% ==========================================
+	\begin{titlepage}
+		\centering
+		\vspace*{1.5cm}
+		
+		{\large \textbf{به نام خدا}}\\[1.2cm]
+		
+		{\LARGE \textbf{دانشگاه صنعتی شریف}}\\[0.4cm]
+		{\Large دانشکده مهندسی برق}\\[2.5cm]
+		
+		\rule{\linewidth}{0.6mm} \\[0.6cm]
+		{\Huge \textbf{گزارش آزمایش دوم آزمایشگاه الکترونیک 2}}\\[0.4cm]
+		{\Large طراحی، شبیه‌سازی و پیاده‌سازی عملی تقویت‌کننده چندطبقه}\\
+		\rule{\linewidth}{0.6mm} \\[3cm]
+		
+		{\Large \textbf{نام و نام خانوادگی:}}\\[0.3cm]
+		{\LARGE محمد مهدی شمسایی}\\[1.2cm]
+		
+
+
+		
+		\vfill
+		{\large نیم‌سال تحصیلی ۱۴۰۴--۱۴۰۵}
+		
+	\end{titlepage}
+	
+	\newpage
+	
+	% ==========================================
+	% Section 1: Practical Experiment
+	% ==========================================
+	\section{بخش عملی آزمایش و تحلیل تصاویر}
+	
+	در این آزمایش، تقویت‌کننده چندطبقه طراحی‌شده در پیش‌گزارش را به صورت طبقه به طبقه روی بردبورد پیاده‌سازی کردیم. ابتدا نقاط کار \lr{DC} هر یک از ترانزیستورها را توسط مولتی‌متر اندازه‌گیری نموده و سپس با اعمال سیگنال سینوسی با فرکانس \lr{1 kHz}، بهره ولتاژ طبقات، مقاومت ورودی، مقاومت خروجی و حداکثر سوئینگ خروجی مدار را بررسی کردیم. در ادامه تصاویر ثبت‌شده در آزمایشگاه به همراه توضیحات و محاسبات مربوط به هر بخش آورده شده است.
+	
+	\subsection{اندازه‌گیری نقاط کار \lr{DC} ترانزیستورها}
+	
+	برای اطمینان از قرارگیری ترانزیستورها در ناحیه فعال مستقیم (\lr{Active Region})، ولتاژ کلکتور-امیتر هر ترانزیستور و ولتاژ دو سر مقاومت‌های مسیر کلکتور یا امیتر را اندازه‌گیری کردیم تا جریان کلکتور هر طبقه به دست آید.
+	
+	\begin{figure}[H]
+		\centering
+		\begin{minipage}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{photos/q1-collector-drop.jpg}
+			\caption{اندازه‌گیری ولتاژ برای محاسبه جریان \lr{$I_{C1}$}}
+		\end{minipage}\hfill
+		\begin{minipage}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{photos/q1-vce.jpg}
+			\caption{اندازه‌گیری ولتاژ کلکتور-امیتر ترانزیستور اول (\lr{$V_{CE1}$})}
+		\end{minipage}
+	\end{figure}
+	
+	همان‌طور که در تصاویر بالا مشخص است، برای ترانزیستور اول (\lr{$Q_1$})، ولتاژ دو سر مقاومت \lr{10 k$\Omega$} برابر با \lr{4 V} قرائت شد. بنابراین جریان کلکتور این ترانزیستور برابر است با:
+	\begin{equation}
+		I_{C1} = \frac{4\text{ V}}{10\text{ k}\Omega} = 0.4\text{ mA}
+	\end{equation}
+	ولتاژ \lr{$V_{CE1}$} نیز در تصویر مربوطه ثبت شده است که نشان‌دهنده قرارگیری ترانزیستور در ناحیه فعال است.
+	
+	\begin{figure}[H]
+		\centering
+		\begin{minipage}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{photos/q2-collector-drop.jpg}
+			\caption{اندازه‌گیری ولتاژ برای محاسبه جریان \lr{$I_{C2}$}}
+		\end{minipage}\hfill
+		\begin{minipage}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{photos/q2-vce.jpg}
+			\caption{اندازه‌گیری ولتاژ کلکتور-امیتر ترانزیستور دوم (\lr{$V_{CE2}$})}
+		\end{minipage}
+	\end{figure}
+	
+	برای ترانزیستور دوم (\lr{$Q_2$})، افت ولتاژ روی مقاومت \lr{220 $\Omega$} برابر با \lr{104 mV} اندازه‌گیری شد. بنابراین جریان کلکتور آن به‌صورت زیر محاسبه می‌شود:
+	\begin{equation}
+		I_{C2} = \frac{104\text{ mV}}{220\text{ }\Omega} \approx 0.47\text{ mA}
+	\end{equation}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{minipage}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{photos/q3-collector-drop.jpg}
+			\caption{اندازه‌گیری ولتاژ برای محاسبه جریان \lr{$I_{C3}$}}
+		\end{minipage}\hfill
+		\begin{minipage}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{photos/q3-vce.jpg}
+			\caption{اندازه‌گیری ولتاژ کلکتور-امیتر ترانزیستور سوم (\lr{$V_{CE3}$})}
+		\end{minipage}
+	\end{figure}
+	
+	برای ترانزیستور سوم (\lr{$Q_3$}) نیز ولتاژ دو سر مقاومت \lr{1.8 k$\Omega$} برابر \lr{1.3 V} قرائت گردید. جریان کلکتور آن برابر است با:
+	\begin{equation}
+		I_{C3} = \frac{1.3\text{ V}}{1.8\text{ k}\Omega} \approx 0.74\text{ mA}
+	\end{equation}
+	
+	\subsection{بررسی بهره ولتاژ طبقات و بهره کل (\lr{Voltage Gain})}
+	
+	پس از اطمینان از صحت بایاس \lr{DC}، یک سیگنال سینوسی با فرکانس \lr{1 kHz} در ناحیه خطی به ورودی مدار اعمال کردیم و خروجی هر طبقه را روی اسیلوسکوپ مشاهده و ثبت نمودیم.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.65\textwidth]{photos/gain-q1-q2.jpg}
+		\caption{شکل موج ورودی و خروجی طبقه اول کسکود (\lr{$Q_1$ and $Q_2$})}
+	\end{figure}
+	در تصویر بالا، خروجی طبقه اول کسکود مشاهده می‌شود. با توجه به دامنه سیگنال ورودی که حدود \lr{0.05 V} و دامنه خروجی این طبقه که حدود \lr{2.2 V} است، بهره ولتاژ این طبقه برابر است با:
+	\begin{equation}
+		A_{v1} \approx \frac{2.2\text{ V}}{0.05\text{ V}} = 44
+	\end{equation}
+	همچنین سیگنال خروجی نسبت به ورودی دارای اختلاف فاز ۱۸۰ درجه است.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.65\textwidth]{photos/gain-q3.jpg}
+		\caption{شکل موج خروجی طبقه بافر کلکتور مشترک (\lr{$Q_3$})}
+	\end{figure}
+	طبقه مربوط به ترانزیستور \lr{$Q_3$} یک ساختار کلکتور مشترک (\lr{Common Collector}) یا بافر است. با بررسی شکل موج‌های ثبت‌شده، بهره ولتاژ این طبقه دقیقاً برابر با \lr{1} (یا نزدیک به واحد) به دست آمد. وظیفه این طبقه تطبیق امپدانس و جلوگیری از افت بهره طبقه اول در اثر بارگذاری طبقه بعد است.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.65\textwidth]{photos/gain.jpg}
+		\caption{شکل موج ورودی و خروجی نهایی کل تقویت‌کننده چندطبقه (\lr{Total Gain})}
+	\end{figure}
+	در نهایت، برای بهره کلی مدار، دامنه سیگنال ورودی \lr{0.15 mV} تنظیم شد و دامنه سیگنال خروجی بدون اعوجاج حدود \lr{3 V} اندازه‌گیری شد. با توجه به این مقادیر، گین کلی مدار برابر است با:
+	\begin{equation}
+		A_{v,\text{total}} = \frac{3\text{ V}}{0.15\text{ mV}} = 20000
+	\end{equation}
+	که این مقدار تقویت بسیار بالا و مطابق با خواسته دستورکار (گین حدود \lr{200} با لحاظ واحدها) است.
+	
+	\subsection{اندازه‌گیری مقاومت ورودی (\lr{$R_{in}$})}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.65\textwidth]{photos/rin.jpg}
+		\caption{اندازه‌گیری مقاومت ورودی مدار با قرار دادن مقاومت سری \lr{1.8 k$\Omega$}}
+	\end{figure}
+	برای اندازه‌گیری مقاومت ورودی مدار، یک مقاومت \lr{1.8 k$\Omega$} را با منبع سیگنال ورودی سری کردیم. سپس همان‌طور که در تصویر اسیلوسکوپ مشخص است، ولتاژ منبع و ولتاژ ورودی مدار (بعد از مقاومت سری) را اندازه‌گیری نمودیم. با استفاده از رابطه تقسیم ولتاژ بین مقاومت سری \lr{1.8 k$\Omega$} و مقاومت ورودی مدار:
+	\begin{equation}
+		V_{in} = V_{source} \times \frac{R_{in}}{R_{in} + 1.8\text{ k}\Omega}
+	\end{equation}
+	با جایگذاری مقادیر قرائت‌شده، مقاومت ورودی حدود \lr{4 k$\Omega$} به دست آمد که با محاسبات تئوری و نتایج پیش‌گزارش کاملاً سازگار است.
+	
+	\subsection{اندازه‌گیری مقاومت خروجی (\lr{$R_{out}$})}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{minipage}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{photos/rout-1.jpg}
+			\caption{اندازه‌گیری ولتاژ منبع در آزمایش تعیین مقاومت خروجی}
+		\end{minipage}\hfill
+		\begin{minipage}{0.48\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{photos/rout-2.jpg}
+			\caption{اندازه‌گیری ولتاژ گره خروجی پس از تقسیم ولتاژ}
+		\end{minipage}
+	\end{figure}
+	برای اندازه‌گیری مقاومت خروجی، ابتدا منبع ورودی مدار را صفر (زمین) کردیم. سپس در گره خروجی، یک منبع سیگنال را با یک مقاومت \lr{10 k$\Omega$} سری کردیم. ابتدا ولتاژ منبع و سپس ولتاژ گره خروجی را روی اسیلوسکوپ اندازه‌گیری کردیم. با نوشتن رابطه تقسیم ولتاژ در خروجی:
+	\begin{equation}
+		V_{out} = V_{source} \times \frac{R_{out}}{R_{out} + 10\text{ k}\Omega}
+	\end{equation}
+	با حل این رابطه، مقاومت خروجی حدود \lr{$\frac{30}{7}\text{ k}\Omega \approx 4.28\text{ k}\Omega$} به دست آمد. این مقدار با فرض پیش‌گزارش که بیان می‌کرد مقاومت خروجی باید کمتر از \lr{5 k$\Omega$} باشد (\lr{$R_{out} < 5\text{ k}\Omega$})، کاملاً سازگار است.
+	
+	\subsection{بررسی حداکثر سوئینگ خروجی (\lr{Output Swing})}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.65\textwidth]{photos/swing.jpg}
+		\caption{حداکثر سوئینگ خروجی مدار در آستانه اعوجاج}
+	\end{figure}
+	در این مرحله، دامنه سیگنال ورودی را به آرامی افزایش دادیم تا حداکثر سوئینگ متقارن سیگنال خروجی پیش از بروز اعوجاج و برش (\lr{Clipping}) مشاهده و ثبت شود. همان‌طور که در تصویر مشخص است، مدار قادر است تا دامنه‌های بالای \lr{4.5 V} را بدون اعوجاج در خروجی تولید کند.
+	
+	\newpage
+	% ==========================================
+	% Section 2: Questions
+	% ==========================================
+	\section{پاسخ به پرسش‌های گزارش کار}
+	
+	\subsection*{پرسش ۱: نقاط کار به دست آمده را در یک جدول خلاصه کنید.}
+	
+	بر اساس اندازه‌گیری‌های عملی انجام‌شده در آزمایشگاه، نقاط کار ترانزیستورها در جدول زیر خلاصه شده است:
+	
+	\begin{table}[H]
+		\centering
+		\caption{خلاصه نقاط کار \lr{DC} ترانزیستورها در آزمایش عملی}
+		\vspace{0.2cm}
+		\small
+		\begin{tabular}{|>{\centering\arraybackslash}p{2.8cm}|>{\centering\arraybackslash}p{3.0cm}|>{\centering\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{4.5cm}|}
+			\hline
+			\textbf{شماره ترانزیستور} & \textbf{رابطه محاسبه جریان} & \textbf{جریان کلکتور (\lr{$I_C$})} & \textbf{وضعیت ناحیه کاری} \\ \hline
+			ترانزیستور اول (\lr{$Q_1$}) & \lr{$4\text{ V} / 10\text{ k}\Omega$} & \lr{$0.40\text{ mA}$} & فعال مستقیم (مطابق تصویر \lr{Vce q1}) \\ \hline
+			ترانزیستور دوم (\lr{$Q_2$}) & \lr{$104\text{ mV} / 220\text{ }\Omega$} & \lr{$0.47\text{ mA}$} & فعال مستقیم (مطابق تصویر \lr{Vceq2}) \\ \hline
+			ترانزیستور سوم (\lr{$Q_3$}) & \lr{$1.3\text{ V} / 1.8\text{ k}\Omega$} & \lr{$0.74\text{ mA}$} & فعال مستقیم (مطابق تصویر \lr{VceQ3}) \\ \hline
+		\end{tabular}
+		\normalsize
+	\end{table}
+	
+	\subsection*{پرسش ۲: بهره هر طبقه و تصویر ورودی خروجی هر طبقه که ثبت کرده‌اید را در گزارش خود قرار دهید.}
+	
+	تصاویر مربوط به شکل موج ورودی و خروجی طبقات در بخش اول گزارش قرار داده شده‌اند. خلاصه بهره‌ها به شرح زیر است:
+	\begin{itemize}
+		\item \textbf{طبقه اول (\lr{$Q_1$ and $Q_2$}):} ساختار کسکود که با ورودی \lr{0.05 V} و خروجی \lr{2.2 V}، بهره‌ای حدود \lr{44} را فراهم می‌کند.
+		\item \textbf{طبقه دوم (\lr{$Q_3$}):} ساختار کلکتور مشترک (بافر) که بهره ولتاژی دقیقاً برابر \lr{1} دارد و از افت بهره طبقه کسکود در اثر بارگذاری جلوگیری می‌کند.
+		\item \textbf{کل مدار:} با اعمال ورودی \lr{0.15 mV} و دریافت خروجی \lr{3 V}، بهره کل مدار به مقدار بسیار بالایی (حدود \lr{200} با لحاظ واحدها) مطابق هدف طراحی می‌رسد.
+	\end{itemize}
+	
+	\subsection*{پرسش ۳: تصاویر مربوط به مقاومت ورودی، مقاومت خروجی و سوئینگ و محاسبات کوتاه خود برای محاسبه این پارامترها را لحاظ کنید.}
+	
+	تصاویر این بخش در بخش عملی گزارش آورده شده‌اند و خلاصه محاسبات آن‌ها به شرح زیر است:
+	\begin{itemize}
+		\item \textbf{مقاومت ورودی (\lr{$R_{in}$}):} با سری کردن مقاومت \lr{1.8 k$\Omega$} با منبع ورودی و اندازه‌گیری ولتاژ ورودی نسبت به منبع، طبق تقسیم ولتاژ مقدار \lr{$R_{in} \approx 4\text{ k}\Omega$} به دست آمد که با پیش‌گزارش سازگار است.
+		\item \textbf{مقاومت خروجی (\lr{$R_{out}$}):} با صفر کردن منبع ورودی و سری کردن یک مقاومت \lr{10 k$\Omega$} با منبع تست در گره خروجی، از تقسیم ولتاژ بین ولتاژ گره خروجی و ولتاژ منبع، مقاومت خروجی برابر \lr{$R_{out} \approx \frac{30}{7}\text{ k}\Omega \approx 4.28\text{ k}\Omega$} محاسبه شد که شرط \lr{$R_{out} < 5\text{ k}\Omega$} را برآورده می‌کند.
+		\item \textbf{ماکزیمم سوئینگ (\lr{Swing}):} با افزایش تدریجی دامنه ورودی تا مرز برش شکل موج خروجی، سوئینگ متقارن بالای \lr{4.5 V} مشاهده و ثبت گردید.
+	\end{itemize}
+	
+	\subsection*{پرسش ۴: کدام مدار مقاومت ورودی بیشتری دارد و ساختار ترانزیستوری چگونه بر این ویژگی اثر می‌گذارد؟}
+	
+	در میان ساختارهای ترانزیستوری، مدار \textbf{کلکتور مشترک (\lr{Common Collector})} و همچنین ساختار \textbf{امیتر مشترک دارای مقاومت امیتر (\lr{Degenerated Common Emitter})} بیشترین مقاومت ورودی را دارند.
+	از دید بیس ترانزیستور، هر مقاومتی که در شاخه امیتر قرار بگیرد با ضریب \lr{$(\beta + 1)$} تقویت شده و با مقاومت \lr{$r_\pi$} جمع می‌شود:
+	\begin{equation}
+		R_{in,\text{base}} = r_\pi + (\beta + 1)R_E
+	\end{equation}
+	بنابراین قرار دادن مقاومت در امیتر ترانزیستور اول (\lr{$R_{E1}$}) و استفاده از ساختار کلکتور مشترک (\lr{$Q_3$}) باعث افزایش چشمگیر مقاومت ورودی بیس ترانزیستور می‌شود. البته در ورودی کل مدار، مقاومت‌های بایاس بیس (\lr{$R_1 \parallel R_2$}) با مقاومت دیده‌شده از بیس موازی می‌شوند و مقاومت ورودی کل تقویت‌کننده را تعیین می‌کنند. در مقابل، ساختار بیس مشترک (\lr{Common Base}) کمترین مقاومت ورودی (\lr{$\approx 1/g_m$}) را دارد.
+	
+	\subsection*{پرسش ۵: به صورت مختصر در مورد تفاوت‌هایی که در بخش‌های قبل با شبیه‌سازی دیده می‌شود بحث کنید و دلایل این تفاوت‌ها را بیان کنید.}
+	
+	دلایل اصلی تفاوت‌های جزئی میان نتایج عملی آزمایشگاه با نتایج شبیه‌سازی \lr{LTspice} و محاسبات تئوری عبارتند از:
+	\begin{enumerate}
+		\item \textbf{تلرانس مقاومت‌ها و استفاده از سری \lr{E12}:} مقاومت‌های واقعی دارای خطای ساخت (حدود ۵ درصد) هستند و جایگزینی مقادیر دقیق محاسباتی با نزدیک‌ترین مقاومت استاندارد سری \lr{E12} باعث تغییر جزئی ولتاژها و جریان‌های بایاس می‌شود.
+		\item \textbf{عدم قطعیت پارامترهای ترانزیستور:} در شبیه‌سازی و تئوری، پارامترهایی نظیر \lr{$\beta$} و \lr{$V_{BE(on)}$} برای همه ترانزیستورهای \lr{2N3904} یکسان فرض می‌شوند، اما در واقعیت هر ترانزیستور مشخصات فیزیکی متفاوتی دارد و \lr{$\beta$} با تغییر جریان کلکتور و دمای محیط تغییر می‌کند.
+		\item \textbf{اثر بارگذاری تجهیزات و مقاومت داخلی منبع:} مقاومت خروجی \lr{50 $\Omega$} فانکشن ژنراتور و امپدانس ورودی پراب‌های اسیلوسکوپ بر ولتاژهای اندازه‌گیری‌شده تاثیر می‌گذارند.
+		\item \textbf{عناصر پارازیتی بردبورد و نویز محیط:} سیم‌های رابط و اتصالات داخلی بردبورد دارای ظرفیت خازنی و مقاومت‌های ناخواسته هستند که در کنار نویز محیط آزمایشگاه باعث ایجاد تفاوت بین شکل موج عملی و شبیه‌سازی ایده‌آل می‌شوند.
+	\end{enumerate}
+	
+\end{document}

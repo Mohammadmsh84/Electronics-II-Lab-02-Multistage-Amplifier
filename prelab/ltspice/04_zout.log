@@ -1,0 +1,51 @@
+LTspice 24.1.5 for Windows
+Circuit: 04_zout.net
+Start Time: Tue Nov  3 15:42:16 2026
+    --- Expanded Netlist ---
+.temp 27
+
+.options plotwinsize=0 reltol=1e-05 abstol=1e-12 vntol=1e-07
+
+V1 src 0 SINE=(0,0,1000) AC=(0)
+VSENSE bb b1 DC=0
+Q1 x1 b1 e1 0 Q2N3904LAB 
+RE1 e1 0 R=220
+R2 bb 0 R=4700
+Q2 c2 b2 x1 0 Q2N3904LAB 
+R5 vcc b2 R=27000
+R6 b2 0 R=10000
+RC2 vcc c2 R=10000
+R4 vcc b3 R=100000
+R3 b3 0 R=27000
+RE3 e3 0 R=1800
+RE4 e4 0 R=820
+VCC vcc 0 DC=10
+RS src rs R=50
+C1 rs bb CAPACITANCE=9.999999999999999e-05
+R1 vcc bb R=56000
+C2 c2 b3 CAPACITANCE=9.999999999999999e-05
+Q3 vcc b3 e3 0 Q2N3904LAB 
+Q4 out e3 e4 0 Q2N3904LAB 
+RC4 vcc out R=4700
+ITEST 0 out AC=(1)
+.model Q2N3904LAB NPN(IS=1e-14 VAF=100 BF=300 IKF=0.4 XTB=1.5 BR=4 CJC=4e-12 CJE=8e-12 RB=20 RC=0.1 RE=0.1 TR=2.5e-07 TF=3.5e-10 ITF=1 VTF=2 XTF=3)
+
+.end
+
+Options: plotwinsize=0 reltol=1e-5 abstol=1e-12 vntol=1e-7
+solver = Normal
+Maximum thread count: 20
+tnom = 27
+temp = 27
+method = trap
+reltol = 1e-05
+volttol = 1e-07
+Direct Newton iteration for .op point succeeded.
+Total elapsed time: 0.180 seconds.
+
+Files loaded:
+04_zout.net
+standard.bjt
+models.lib
+
+Rout_1k: mag(V(out))=(73.4287770896dB,0°) at 1000

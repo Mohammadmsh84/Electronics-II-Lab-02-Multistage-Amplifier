@@ -1,0 +1,73 @@
+LTspice 24.1.5 for Windows
+Circuit: 02_transient.net
+Start Time: Tue Nov  3 15:32:10 2026
+    --- Expanded Netlist ---
+.temp 27
+
+.options plotwinsize=0 reltol=1e-05 abstol=1e-12 vntol=1e-07
+
+V1 src 0 SINE=(0,0.001,1000) AC=(1)
+VSENSE bb b1 DC=0
+Q1 x1 b1 e1 0 Q2N3904LAB 
+RE1 e1 0 R=220
+R2 bb 0 R=4700
+Q2 c2 b2 x1 0 Q2N3904LAB 
+R5 vcc b2 R=27000
+R6 b2 0 R=10000
+RC2 vcc c2 R=10000
+R4 vcc b3 R=100000
+R3 b3 0 R=27000
+RE3 e3 0 R=1800
+RE4 e4 0 R=820
+VCC vcc 0 DC=10
+RS src rs R=50
+C1 rs bb CAPACITANCE=9.999999999999999e-05
+R1 vcc bb R=56000
+C2 c2 b3 CAPACITANCE=9.999999999999999e-05
+Q3 vcc b3 e3 0 Q2N3904LAB 
+Q4 out e3 e4 0 Q2N3904LAB 
+RC4 vcc out R=4700
+.model Q2N3904LAB NPN(IS=1e-14 VAF=100 BF=300 IKF=0.4 XTB=1.5 BR=4 CJC=4e-12 CJE=8e-12 RB=20 RC=0.1 RE=0.1 TR=2.5e-07 TF=3.5e-10 ITF=1 VTF=2 XTF=3)
+
+* .four
+.four 1000 10 20 v(out)
+.end
+
+Options: plotwinsize=0 reltol=1e-5 abstol=1e-12 vntol=1e-7
+solver = Normal
+Maximum thread count: 20
+tnom = 27
+temp = 27
+method = trap
+reltol = 1e-05
+volttol = 1e-07
+Direct Newton iteration for .op point succeeded.
+Total elapsed time: 2.689 seconds.
+
+Files loaded:
+02_transient.net
+standard.bjt
+models.lib
+
+Measurement "Vin_pp" FAIL'ed
+Measurement "Vout_pp" FAIL'ed
+Measurement "Gain_time" FAIL'ed
+Fourier components of  V(out)
+N-Period=19
+DC component:5.57897
+
+Harmonic	Frequency	 Fourier 	Normalized	 Phase  	Normalized
+ Number 	  [Hz]   	Component	 Component	[degree]	Phase [deg]
+    1   	 1.000e+03	 1.346e-01	 1.000e+00	   89.99°	    0.00°
+    2   	 2.000e+03	 5.359e-06	 3.983e-05	    0.05°	  -89.94°
+    3   	 3.000e+03	 4.453e-07	 3.309e-06	   89.82°	   -0.17°
+    4   	 4.000e+03	 9.134e-09	 6.788e-08	 -111.16°	 -201.15°
+    5   	 5.000e+03	 5.784e-09	 4.298e-08	  -94.19°	 -184.19°
+    6   	 6.000e+03	 3.546e-09	 2.635e-08	 -106.81°	 -196.80°
+    7   	 7.000e+03	 5.550e-09	 4.124e-08	  -90.43°	 -180.42°
+    8   	 8.000e+03	 5.214e-09	 3.875e-08	 -104.26°	 -194.25°
+    9   	 9.000e+03	 2.183e-09	 1.622e-08	  -52.03°	 -142.02°
+   10   	 1.000e+04	 3.319e-09	 2.467e-08	 -103.29°	 -193.28°
+Partial Harmonic Distortion: 0.003996%
+Total Harmonic Distortion:   0.004021%
+

@@ -1,0 +1,7 @@
+* Lab 2 figure 8 -- 04_zout
+.include circuit.inc
+.param Ain=0 ACin=0
+ITEST 0 out AC 1
+.ac dec 200 10m 100Meg
+.meas AC Rout_1k FIND mag(V(out)) AT=1k
+.end

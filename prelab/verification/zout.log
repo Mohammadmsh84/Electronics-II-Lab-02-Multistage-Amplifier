@@ -1,0 +1,18 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * figure 8, lab 2 -- common circuit
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+
+No. of Data Rows : 2001
+ngspice-39 done
+fopen("/proc/meminfo"): No such file or directory
+Note: can't find the initialization file spinit.
+fopen("/proc/meminfo"): No such file or directory
+fopen("/proc/meminfo"): No such file or directory
+Note: itest: has no value, DC 0 assumed
+fopen("/proc/meminfo"): No such file or directory
+fopen("/proc/meminfo"): No such file or directory

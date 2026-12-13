@@ -1,0 +1,6 @@
+* Lab 2 figure 8 -- 06_fft
+.include circuit.inc
+.param Ain=1m ACin=0
+.tran 0 120m 100m 1u
+.four 1k 10 20 V(out)
+.end

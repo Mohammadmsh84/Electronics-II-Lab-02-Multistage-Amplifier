@@ -1,0 +1,35 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * figure 8, lab 2 -- common circuit
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+
+No. of Data Rows : 1
+v(b1) = 7.661562e-01
+v(e1) = 1.257824e-01
+v(x1) = 2.048890e+00
+v(b2) = 2.689089e+00
+v(c2) = 4.320056e+00
+v(b3) = 2.073815e+00
+v(e3) = 1.426491e+00
+v(e4) = 7.737954e-01
+v(out) = 5.579012e+00
+@q1[ic] = 5.698600e-04
+@q2[ic] = 5.679944e-04
+@q3[ic] = 7.930584e-04
+@q4[ic] = 9.406357e-04
+@q1[ib] = 1.878114e-06
+@q2[ib] = 1.865533e-06
+@q3[ib] = 2.453878e-06
+@q4[ib] = 3.017238e-06
+ngspice-39 done
+fopen("/proc/meminfo"): No such file or directory
+Note: can't find the initialization file spinit.
+fopen("/proc/meminfo"): No such file or directory
+fopen("/proc/meminfo"): No such file or directory
+fopen("/proc/meminfo"): No such file or directory
+fopen("/proc/meminfo"): No such file or directory
+fopen("/proc/meminfo"): No such file or directory

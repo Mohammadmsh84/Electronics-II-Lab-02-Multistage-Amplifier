@@ -1,0 +1,12 @@
+* Lab 2 figure 8 -- 03_ac_rin
+.include circuit.inc
+.param Ain=0 ACin=1
+.ac dec 200 10m 100Meg
+.meas AC Av_1k FIND mag(V(out)/V(src)) AT=1k
+.meas AC Av_dB_1k FIND db(V(out)/V(src)) AT=1k
+.meas AC Rin_Q1_1k FIND mag(V(b1)/I(VSENSE)) AT=1k
+.meas AC Rin_port_1k FIND mag(-V(bb)/I(V1)) AT=1k
+.meas AC A_cascode FIND mag(V(c2)/V(b1)) AT=1k
+.meas AC A_buffer FIND mag(V(e3)/V(b3)) AT=1k
+.meas AC A_CE FIND mag(V(out)/V(e3)) AT=1k
+.end
